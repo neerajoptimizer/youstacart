@@ -23,7 +23,10 @@ So the cheapest bot is one the Firewall stops before it reaches the site.
 - `robots.txt` blocks AI scrapers & SEO crawlers (GPTBot, CCBot, Bytespider, AhrefsBot, SemrushBot, MJ12bot, …)
   and keeps bots out of cart/checkout/account and endless `?search` URLs.
 
-## Do these in the Vercel dashboard (5 minutes)
+## Vercel Firewall — ✅ configured on project `youstacart` (29 Nov 2026)
+
+Everything below is already live. Keep it for reference or to re-create it on another project.
+Check it anytime in Project → **Firewall**.
 
 Project → **Firewall** (left sidebar).
 
@@ -53,11 +56,13 @@ Firewall → **Configure** → **+ New Rule**, then **Publish**.
 - Name: `Block bad bots`
 - If: `User Agent` · `matches regex` ·
   ```
-  (?i)(ahrefsbot|semrushbot|mj12bot|dotbot|blexbot|petalbot|bytespider|dataforseobot|megaindex|serpstatbot|barkrowler|seekportbot|zoominfobot|python-requests|python-urllib|aiohttp|scrapy|go-http-client|java/|libwww-perl|okhttp|httpclient|curl/|wget/)
+  AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXbot|PetalBot|Bytespider|DataForSeoBot|MegaIndex|serpstatbot|Barkrowler|SeekportBot|ZoominfoBot|python-requests|python-urllib|aiohttp|Scrapy|Go-http-client|libwww-perl|okhttp|curl/|Wget/
   ```
+  (Vercel rejects the `(?i)` flag, so names are written in their exact case.)
 - Then: **Deny**
 
-> Google, Bing, WhatsApp/Facebook link previews and real browsers are **not** affected.
+> Real browsers pass the Bot Protection check automatically. Verified crawlers (Googlebot, Bingbot, link previews)
+> are recognised by Vercel and allowed. Tested: scrapers, AI bots, `/wp-login.php`, `/.env` → **403 blocked**.
 
 ### 3. If you ever see a traffic spike
 Firewall → **Attack Mode** → enable for 1/6/24 h. Every visitor gets a browser check; bots are blocked and
