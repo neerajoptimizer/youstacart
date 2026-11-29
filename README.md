@@ -21,10 +21,11 @@ npm run build && npm start
 
 ## Catalogue (3-level categories)
 
-**194 real products** (iPhone, Samsung Galaxy, MacBook, Nike, Puma, Rolex, Dior, Chanel, Gucci…) with real photos,
-descriptions and customer reviews, from the free [DummyJSON](https://dummyjson.com) product database.
+**210 products**: 194 real products (iPhone, Samsung Galaxy, MacBook, Nike, Puma, Rolex, Dior, Chanel, Gucci…) with real photos,
+descriptions and customer reviews from the free [DummyJSON](https://dummyjson.com) product database, plus 16 men's
+T-shirts, lowers, hoodies and winter jackets with Unsplash photos (`lib/extra-products.ts`).
 
-- 8 categories → 20 sub categories → 37 sub-sub categories, **at least 3 products in each**.
+- 8 categories → 21 sub categories → 40 sub-sub categories, **at least 3 products in each**.
 - Prices converted to ₹; 9 vendors; brands generated from the products.
 - `lib/catalog.json` holds the product data (regenerate with `node scripts/build-catalog.mjs`);
   `lib/data.ts` maps products into the category tree — edit the `defs` list to move products between categories.

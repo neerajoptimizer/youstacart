@@ -11,6 +11,8 @@ export default function ProductImage({
   src, alt, emoji, hue, size = "md", eager = false, className = "",
 }: { src: string; alt: string; emoji: string; hue: number; size?: "sm" | "md" | "lg"; eager?: boolean; className?: string }) {
   const [failed, setFailed] = useState(false);
+  // Lifestyle photos (Unsplash) fill the tile; transparent product cut-outs sit on a soft background.
+  const photo = src.includes("images.unsplash.com");
   const pad = size === "lg" ? "p-6 md:p-10" : size === "sm" ? "p-1.5" : "p-4";
   return (
     <div
@@ -27,8 +29,8 @@ export default function ProductImage({
           loading={eager ? "eager" : "lazy"}
           decoding="async"
           onError={() => setFailed(true)}
-          className={`h-full w-full object-contain ${pad} transition-transform duration-300 group-hover:scale-105`}
-          style={{ filter: "drop-shadow(0 10px 12px rgba(0,0,0,.12))" }}
+          className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${photo ? "object-cover" : `object-contain ${pad}`}`}
+          style={photo ? undefined : { filter: "drop-shadow(0 10px 12px rgba(0,0,0,.12))" }}
         />
       )}
     </div>

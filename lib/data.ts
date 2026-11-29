@@ -1,6 +1,7 @@
 // YouStaCart catalogue: 3-level category tree built from real products (lib/catalog.json,
 // generated from DummyJSON by scripts/build-catalog.mjs), plus vendors and brands.
 import catalog from "./catalog.json";
+import { extraProducts } from "./extra-products";
 
 export type Leaf = { slug: string; name: string; emoji: string };
 export type Sub = { slug: string; name: string; children: Leaf[] };
@@ -99,7 +100,15 @@ const defs: CatDef[] = [
   {
     name: "Men's Fashion", emoji: "👔", hue: 152, banner: "1441986300917-64674bd600d8", vendors: ["urban-threads", "stylehub"], inr: 85,
     subs: [
-      ["Clothing", [["Shirts & T-Shirts", "👕", [85, 83, 87, 84, 86]]]],
+      ["Clothing", [
+        ["Shirts", "👔", [85, 83, 87, 86]],
+        ["T-Shirts", "👕", [1001, 1004, 1002, 1003, 84]],
+        ["Lowers & Jeans", "👖", [1011, 1013, 1012]],
+      ]],
+      ["Winter Wear", [
+        ["Sweatshirts & Hoodies", "🧥", [1021, 1022, 1023, 1024]],
+        ["Jackets", "🧥", [1035, 1031, 1032, 1033, 1034]],
+      ]],
       ["Footwear", [["Sneakers & Sports Shoes", "👟", [88, 90, 91, 92, 89]]]],
       ["Accessories", [
         ["Men's Watches", "⌚", [98, 97, 95, 96, 94, 93]],
@@ -208,14 +217,18 @@ const rnd = (n: number) => {
 const nice = (x: number) => (x < 100 ? Math.max(9, Math.round(x / 5) * 5 - 1) : Math.round(x / 10) * 10 - 1);
 
 const SIZES: Record<string, string[]> = {
-  "shirts-and-t-shirts": ["S", "M", "L", "XL", "XXL"],
+  shirts: ["S", "M", "L", "XL", "XXL"],
+  "t-shirts": ["S", "M", "L", "XL", "XXL"],
+  "lowers-and-jeans": ["28", "30", "32", "34", "36"],
+  "sweatshirts-and-hoodies": ["S", "M", "L", "XL", "XXL"],
+  jackets: ["S", "M", "L", "XL"],
   "dresses-and-gowns": ["XS", "S", "M", "L", "XL"],
   "frocks-and-tops": ["XS", "S", "M", "L"],
   "sneakers-and-sports-shoes": ["6", "7", "8", "9", "10", "11"],
   "heels-and-flats": ["3", "4", "5", "6", "7", "8"],
 };
 
-const raw = new Map<number, Raw>((catalog as Raw[]).map((r) => [r.id, r]));
+const raw = new Map<number, Raw>([...(catalog as Raw[]), ...extraProducts].map((r) => [r.id, r]));
 const brandMap = new Map<string, Brand>();
 const STORE_BRAND = { slug: "youstacart-essentials", name: "YouStaCart Essentials" };
 
