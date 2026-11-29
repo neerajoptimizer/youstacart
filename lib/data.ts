@@ -432,8 +432,8 @@ export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 export const SITE = {
   name: "YouStaCart",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://youstacart.vercel.app",
-  phone: "+91 98765 43210",
-  email: "support@youstacart.com",
-  address: "Sector 62, Noida, Uttar Pradesh 201301, India",
+  phone: "+91 12345 67890",
+  email: "support@example.com",
+  address: "123 Demo Street, Sample City, India 000000",
   tagline: "India's trusted multi-vendor marketplace",
 };
