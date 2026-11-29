@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Flame, Trophy, Award, Zap, Info, Headphones, HelpCircle, Truck } from "lucide-react";
 import { brands, byTag, categories, inr, products, productUrl, vendors } from "@/lib/data";
 import CategoryMenu from "@/components/CategoryMenu";
@@ -66,7 +66,7 @@ export default function Home() {
               <Countdown />
               <Link href="/deals" className="btn btn-accent mt-5 w-full">View All Deals</Link>
             </div>
-            <Rail item="w-[46%] sm:w-[31%] md:w-[23.5%]">{flash.map((p) => <ProductCard key={p.id} p={p} />)}</Rail>
+            <Rail item="w-[46%] sm:w-[31%] md:w-[23.5%]">{flash.map((p) => <ProductCard key={p.slug} slug={p.slug} />)}</Rail>
           </div>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default function Home() {
       <section className="container-x">
         <div className="card p-4 md:p-6">
           <SectionHead title="Featured Products" href="/products?tag=featured" />
-          <Rail>{featured.map((p) => <ProductCard key={p.id} p={p} />)}</Rail>
+          <Rail>{featured.map((p) => <ProductCard key={p.slug} slug={p.slug} />)}</Rail>
         </div>
       </section>
 
@@ -84,7 +84,7 @@ export default function Home() {
         <div className="rounded-2xl bg-[#e8f4ff] p-4 md:p-6">
           <SectionHead title="Featured Deal" sub="See the latest deals and exciting new offers!" href="/deals" />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredDeal.map((p) => <ProductCard key={p.id} p={p} variant="row" />)}
+            {featuredDeal.map((p) => <ProductCard key={p.slug} slug={p.slug} variant="row" />)}
           </div>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default function Home() {
       <section className="container-x">
         <div className="card p-4 md:p-6">
           <SectionHead title="" href="/products?tag=clearance" icon={<span className="rounded-r-full bg-accent px-4 py-1 text-sm font-extrabold uppercase tracking-wide text-white">🔥 Clearance Sale</span>} />
-          <Rail>{clearance.map((p) => <ProductCard key={p.id} p={p} variant="save" />)}</Rail>
+          <Rail>{clearance.map((p) => <ProductCard key={p.slug} slug={p.slug} variant="save" />)}</Rail>
         </div>
       </section>
 
@@ -144,14 +144,14 @@ export default function Home() {
         </div>
         <div>
           <SectionHead title="Latest Products" href="/products?sort=new" />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{latest.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{latest.map((p) => <ProductCard key={p.slug} slug={p.slug} />)}</div>
         </div>
       </section>
 
       {/* NEW ARRIVALS */}
       <section className="container-x">
         <SectionHead title="New Arrivals" href="/products?tag=new" />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{newArrivals.map((p) => <ProductCard key={p.id} p={p} variant="row" />)}</div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{newArrivals.map((p) => <ProductCard key={p.slug} slug={p.slug} variant="row" />)}</div>
       </section>
 
       {/* BEST + TOP */}
@@ -162,7 +162,7 @@ export default function Home() {
         ].map((b) => (
           <div key={b.t} className="card p-4 md:p-6">
             <SectionHead title={b.t} icon={b.icon} href={b.href} />
-            <div className="grid gap-3 sm:grid-cols-2">{b.list.map((p) => <ProductCard key={p.id} p={p} variant="row" />)}</div>
+            <div className="grid gap-3 sm:grid-cols-2">{b.list.map((p) => <ProductCard key={p.slug} slug={p.slug} variant="row" />)}</div>
           </div>
         ))}
       </section>
@@ -202,7 +202,7 @@ export default function Home() {
                 <Link key={sb.slug} href={`/category/${c.slug}/${sb.slug}`} className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">{sb.name}</Link>
               ))}
             </div>
-            <Rail>{products.filter((p) => p.cat === c.slug && p.tags.length > 0).slice(0, 10).map((p) => <ProductCard key={p.id} p={p} />)}</Rail>
+            <Rail>{products.filter((p) => p.cat === c.slug && p.tags.length > 0).slice(0, 10).map((p) => <ProductCard key={p.slug} slug={p.slug} />)}</Rail>
           </div>
         </section>
       ))}

@@ -41,7 +41,7 @@ export default async function VendorPage({ params }: P) {
           </div>
         </div>
       </div>
-      <ProductListing items={items} />
+      <ProductListing slugs={items.map((p) => p.slug)} />
     </div>
   );
 }

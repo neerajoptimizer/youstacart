@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -62,7 +62,7 @@ export default function Header() {
         <div className="container-x flex items-center gap-3 py-3 md:gap-6">
           <button aria-label="Menu" className="lg:hidden" onClick={() => setDrawer(true)}><Menu /></button>
           <Link href="/" className="shrink-0">
-            <Image src="/logo.png" alt="YouStaCart" width={772} height={301} priority className="h-10 w-auto md:h-12" />
+            <Image src="/logo.png" alt="YouStaCart" width={400} height={156} priority className="h-10 w-auto md:h-12" />
           </Link>
           <form onSubmit={submit} className="hidden flex-1 overflow-hidden rounded-xl border-2 border-brand md:flex">
             <select value={cat} onChange={(e) => setCat(e.target.value)} className="hidden max-w-40 border-r border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 outline-none lg:block" aria-label="Category">
@@ -116,7 +116,7 @@ export default function Header() {
           <div className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
           <aside className="fade-up absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-white">
             <div className="flex items-center justify-between border-b p-4">
-              <Image src="/logo.png" alt="YouStaCart" width={772} height={301} className="h-9 w-auto" />
+              <Image src="/logo.png" alt="YouStaCart" width={400} height={156} className="h-9 w-auto" />
               <button aria-label="Close menu" onClick={() => setDrawer(false)}><X /></button>
             </div>
             <div className="flex-1 overflow-y-auto">

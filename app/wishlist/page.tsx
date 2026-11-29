@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getProduct } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import ProductCard from "@/components/ProductCard";
@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/ui";
 
 export default function WishlistPage() {
   const { wishlist, ready } = useStore();
-  const items = wishlist.map(getProduct).filter((p) => !!p);
+  const items = wishlist.map((s) => getProduct(s)).filter((p) => !!p).map((p) => p!);
   return (
     <div className="container-x pb-6">
       <Breadcrumbs items={[{ label: "Wishlist" }]} />
@@ -21,7 +21,7 @@ export default function WishlistPage() {
           <Link href="/products" className="btn btn-primary mt-5">Explore Products</Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{items.map((p) => <ProductCard key={p!.id} p={p!} />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{items.map((p) => <ProductCard key={p.slug} slug={p.slug} />)}</div>
       )}
     </div>
   );

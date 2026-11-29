@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BadgeCheck, Star } from "lucide-react";
 import { products, type Vendor } from "@/lib/data";
 

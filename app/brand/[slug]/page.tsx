@@ -23,7 +23,7 @@ export default async function BrandPage({ params }: P) {
         <span className="grid h-20 w-20 place-items-center rounded-full bg-brand-50 text-4xl">{b.emoji}</span>
         <div><h1 className="text-2xl font-bold text-ink">{b.name}</h1><p className="text-sm text-slate-500">{items.length} genuine products · Official brand partner</p></div>
       </div>
-      <ProductListing items={items} />
+      <ProductListing slugs={items.map((p) => p.slug)} />
     </div>
   );
 }

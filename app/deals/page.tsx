@@ -19,7 +19,7 @@ export default function DealsPage() {
           <Countdown />
         </div>
       </div>
-      <div className="container-x py-6"><ProductListing items={items} initialSort="discount" /></div>
+      <div className="container-x py-6"><ProductListing slugs={items.map((p) => p.slug)} initialSort="discount" /></div>
     </>
   );
 }

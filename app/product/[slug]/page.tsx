@@ -47,11 +47,11 @@ export default async function ProductPage({ params }: P) {
       <ProductDetail p={p} vendor={vendor} brand={brand} leafName={lname} vendorCount={products.filter((x) => x.vendor === vendor.slug).length} />
       <section className="mt-8">
         <SectionHead title="Similar Products" href={`/category/${cat.slug}/${sub.slug}`} />
-        <Rail>{related.map((x) => <ProductCard key={x.id} p={x} />)}</Rail>
+        <Rail>{related.map((x) => <ProductCard key={x.slug} slug={x.slug} />)}</Rail>
       </section>
       <section className="mt-8">
         <SectionHead title={`More from ${vendor.name}`} href={`/vendor/${vendor.slug}`} />
-        <Rail>{fromVendor.map((x) => <ProductCard key={x.id} p={x} />)}</Rail>
+        <Rail>{fromVendor.map((x) => <ProductCard key={x.slug} slug={x.slug} />)}</Rail>
       </section>
     </div>
   );

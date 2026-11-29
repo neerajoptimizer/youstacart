@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
 
 const STEPS = ["Order Placed", "Packed by Seller", "Shipped", "Out for Delivery", "Delivered"];
 
-export default function TrackForm({ initial }: { initial: string }) {
+export default function TrackForm() {
+  const initial = (useSearchParams().get("id") ?? "").slice(0, 20);
   const [id, setId] = useState(initial);
   const [shown, setShown] = useState(initial);
   const step = shown ? (shown.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 3) + 1 : 0;

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
-import { brands, type Product } from "@/lib/data";
+import { brands, getProduct, type Product } from "@/lib/data";
 import ProductCard from "./ProductCard";
 
 const SORTS = [
@@ -15,7 +15,8 @@ const SORTS = [
   ["new", "Newest First"],
 ] as const;
 
-export default function ProductListing({ items, initialSort = "relevance", aside }: { items: Product[]; initialSort?: string; aside?: React.ReactNode }) {
+export default function ProductListing({ slugs, initialSort = "relevance", aside }: { slugs: string[]; initialSort?: string; aside?: React.ReactNode }) {
+  const items = useMemo(() => slugs.map((s) => getProduct(s)).filter((p): p is Product => !!p), [slugs]);
   const [sort, setSort] = useState(initialSort);
   const [sel, setSel] = useState<string[]>([]);
   const [min, setMin] = useState("");
@@ -136,7 +137,7 @@ export default function ProductListing({ items, initialSort = "relevance", aside
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-              {list.slice(0, limit).map((p) => <ProductCard key={p.id} p={p} />)}
+              {list.slice(0, limit).map((p) => <ProductCard key={p.id} slug={p.slug} />)}
             </div>
             {list.length > limit && (
               <div className="mt-6 text-center"><button onClick={() => setLimit((l) => l + 24)} className="btn btn-outline">Load more products</button></div>

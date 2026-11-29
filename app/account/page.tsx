@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { Heart, LogOut, MapPin, Package, ShoppingCart, User } from "lucide-react";
 import { inr } from "@/lib/data";

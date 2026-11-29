@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ChevronRight, Star } from "lucide-react";
+import Link from "@/components/Link";
+import { ChevronRight } from "lucide-react";
 
 export function ProductImage({ emoji, hue, size = "md", variant = 0, className = "" }: { emoji: string; hue: number; size?: "sm" | "md" | "lg"; variant?: number; className?: string }) {
   const fs = size === "lg" ? "clamp(110px, 22vw, 220px)" : size === "sm" ? "34px" : "clamp(54px, 9vw, 84px)";
@@ -24,13 +24,12 @@ export function ProductImage({ emoji, hue, size = "md", variant = 0, className =
 }
 
 export function Stars({ value, count, small }: { value: number; count?: number; small?: boolean }) {
-  const s = small ? 12 : 15;
+  // Text stars with a clipped overlay: ~10x lighter than 5 SVG icons per card.
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-      <span className="inline-flex">
-        {[1, 2, 3, 4, 5].map((i) => (
-          <Star key={i} size={s} className={i <= Math.round(value) ? "fill-amber-400 text-amber-400" : "fill-slate-200 text-slate-200"} />
-        ))}
+    <span className="inline-flex items-center gap-1 text-xs text-slate-500" aria-label={`Rated ${value.toFixed(1)} out of 5`}>
+      <span className="relative inline-block leading-none tracking-[1px] text-slate-200" style={{ fontSize: small ? 13 : 16 }} aria-hidden>
+        ★★★★★
+        <span className="absolute inset-0 overflow-hidden whitespace-nowrap text-amber-400" style={{ width: `${(value / 5) * 100}%` }}>★★★★★</span>
       </span>
       <span className="font-semibold text-slate-700">{value.toFixed(1)}</span>
       {count !== undefined && <span>({count})</span>}

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -28,7 +28,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           <p className="relative text-[120px] leading-none">🛍️</p>
         </div>
         <form onSubmit={submit} className="space-y-3 p-6 md:p-10">
-          <Image src="/logo.png" alt="YouStaCart" width={772} height={301} className="mb-2 h-10 w-auto" />
+          <Image src="/logo.png" alt="YouStaCart" width={400} height={156} className="mb-2 h-10 w-auto" />
           <h1 className="text-xl font-bold text-ink">{mode === "login" ? "Sign in to your account" : "Create your account"}</h1>
           {mode === "register" && <input required name="name" className="input" placeholder="Full name" />}
           <input required name="email" type="email" className="input" placeholder="Email address" />

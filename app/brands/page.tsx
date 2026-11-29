@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { brands, products } from "@/lib/data";
 import { PageHero } from "@/components/ui";

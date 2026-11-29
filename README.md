@@ -17,6 +17,7 @@ npm run build && npm start
 2. Keep **Root Directory** as `./` (Framework preset: Next.js is auto-detected).
 3. Optional env var: `NEXT_PUBLIC_SITE_URL=https://your-domain.com` (used for sitemap / SEO).
 4. Deploy.
+5. Follow **[VERCEL-FREE-PLAN.md](VERCEL-FREE-PLAN.md)** to switch on the free Firewall rules that keep bots from using up the Hobby quota.
 
 ## Catalogue (3-level categories)
 

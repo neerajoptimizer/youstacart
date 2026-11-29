@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "next/image";
 import { Mail, MapPin, Phone, Truck, ShieldCheck, RotateCcw, BadgeCheck } from "lucide-react";
 import { categories, SITE } from "@/lib/data";
@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="container-x grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="inline-block rounded-xl bg-white px-3 py-2">
-            <Image src="/logo.png" alt="YouStaCart" width={772} height={301} className="h-11 w-auto" />
+            <Image src="/logo.png" alt="YouStaCart" width={400} height={156} className="h-11 w-auto" />
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{SITE.tagline}. Shop from thousands of verified sellers across fashion, electronics, home, beauty, grocery and more.</p>
           <ul className="mt-5 space-y-2 text-sm">

@@ -1,13 +1,15 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Eye, Heart, ShoppingCart } from "lucide-react";
-import { inr, productUrl, type Product } from "@/lib/data";
+import { getProduct, inr, productUrl } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { ProductImage, Stars } from "./ui";
 
-export default function ProductCard({ p, variant = "grid" }: { p: Product; variant?: "grid" | "row" | "save" }) {
+export default function ProductCard({ slug, variant = "grid" }: { slug: string; variant?: "grid" | "row" | "save" }) {
   const { add, toggleWish, wishlist } = useStore();
+  const p = getProduct(slug);
+  if (!p) return null;
   const wished = wishlist.includes(p.slug);
   const out = p.stock === 0;
 

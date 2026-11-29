@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BadgeCheck, Heart, MapPin, Minus, Plus, RotateCcw, Share2, ShieldCheck, ShoppingCart, Star, Store, Tag, Truck, Zap } from "lucide-react";

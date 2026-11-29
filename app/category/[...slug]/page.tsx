@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allCategoryPaths, categories, resolveCategoryPath } from "@/lib/data";
@@ -90,7 +90,7 @@ export default async function CategoryPage({ params }: P) {
         </div>
       )}
 
-      <ProductListing key={path.join("/")} items={products} aside={tree} />
+      <ProductListing key={path.join("/")} slugs={products.map((p) => p.slug)} aside={tree} />
     </div>
   );
 }
