@@ -28,6 +28,9 @@ export function Features() {
   );
 }
 
+const ANDROID = "M17.52 15.34a1 1 0 1 1 0-2 1 1 0 0 1 0 2m-11.04 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2m11.4-6.02 2-3.46a.42.42 0 0 0-.72-.42l-2.02 3.51A12.4 12.4 0 0 0 12 7.85c-1.85 0-3.59.39-5.14 1.1L4.84 5.45a.42.42 0 0 0-.72.42l2 3.46C2.69 11.19.34 14.66 0 18.76h24c-.34-4.1-2.69-7.57-6.12-9.44";
+const APPLE = "M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z";
+
 const Social = ({ d, label }: { d: string; label: string }) => (
   <a href="#" aria-label={label} className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-brand">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d={d} /></svg>
@@ -77,6 +80,22 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-2 text-sm">
             {[["My Account", "/account"], ["Track Order", "/track-order"], ["Wishlist", "/wishlist"], ["Shipping Policy", "/shipping-policy"], ["Refund Policy", "/refund-policy"], ["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms"]].map(([l, h]) => (
               <Link key={h} href={h} className="hover:text-brand">{l}</Link>
+            ))}
+          </div>
+          <h3 className="mb-3 mt-6 text-sm font-bold uppercase tracking-wider text-white">Get the App</h3>
+          <div className="flex flex-wrap gap-3">
+            {[
+              { os: "Android", store: "Google Play", d: ANDROID },
+              { os: "iOS", store: "App Store", d: APPLE },
+            ].map((a) => (
+              <div key={a.os} aria-label={`${a.os} app coming soon`} className="relative flex min-w-40 items-center gap-3 rounded-xl border border-white/20 bg-black/30 px-4 py-2.5 text-white">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden><path d={a.d} /></svg>
+                <span className="leading-tight">
+                  <span className="block text-[10px] uppercase tracking-wider text-white/60">Coming soon on</span>
+                  <span className="block text-sm font-semibold">{a.store}</span>
+                </span>
+                <span className="absolute -right-2 -top-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-white">Soon</span>
+              </div>
             ))}
           </div>
         </div>
