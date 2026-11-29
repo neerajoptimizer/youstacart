@@ -12,7 +12,8 @@ export default function BrandsPage() {
       <div className="container-x grid grid-cols-2 gap-4 py-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {brands.map((b) => (
           <Link key={b.slug} href={`/brand/${b.slug}`} className="card group flex flex-col items-center p-5 transition hover:border-brand hover:shadow-md">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-brand-50 text-4xl transition group-hover:scale-105">{b.emoji}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.logo} alt="" loading="lazy" className="h-20 w-20 rounded-full bg-brand-50 object-contain p-2 transition group-hover:scale-105" />
             <p className="mt-3 font-bold text-ink">{b.name}</p>
             <p className="text-xs text-slate-500">{products.filter((p) => p.brand === b.slug).length} products</p>
           </Link>

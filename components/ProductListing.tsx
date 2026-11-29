@@ -69,7 +69,7 @@ export default function ProductListing({ slugs, initialSort = "relevance", aside
           <input className="input !py-2" inputMode="numeric" placeholder="Max" value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ""))} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {[[0, 999], [1000, 4999], [5000, 19999], [20000, 0]].map(([a, b]) => (
+          {[[0, 999], [1000, 4999], [5000, 19999], [20000, 99999], [100000, 0]].map(([a, b]) => (
             <button key={a} onClick={() => { setMin(a ? String(a) : ""); setMax(b ? String(b) : ""); }} className="rounded-full border px-2.5 py-1 text-xs hover:border-brand hover:text-brand-600">
               {b ? `₹${a.toLocaleString("en-IN")}–${b.toLocaleString("en-IN")}` : `₹${a.toLocaleString("en-IN")}+`}
             </button>
@@ -99,7 +99,7 @@ export default function ProductListing({ slugs, initialSort = "relevance", aside
       </div>
       <div>
         <p className="mb-2 font-bold text-ink">Discount</p>
-        {[50, 40, 30, 10].map((d) => (
+        {[20, 15, 10, 5].map((d) => (
           <label key={d} className="mb-2 flex cursor-pointer items-center gap-2">
             <input type="radio" name="disc" className="accent-[#2faf40]" checked={disc === d} onChange={() => setDisc(d)} /> {d}% or more
           </label>

@@ -39,7 +39,7 @@ export default function CartPage() {
             if (!p) return null;
             return (
               <div key={i} className="card flex gap-4 p-4">
-                <Link href={productUrl(p)} className="w-24 shrink-0 overflow-hidden rounded-xl md:w-28"><ProductImage emoji={p.emoji} hue={p.hue} size="sm" /></Link>
+                <Link href={productUrl(p)} className="w-24 shrink-0 overflow-hidden rounded-xl md:w-28"><ProductImage src={p.image} alt={p.name} emoji={p.emoji} hue={p.hue} size="sm" /></Link>
                 <div className="min-w-0 flex-1">
                   <Link href={productUrl(p)} className="line-clamp-2 font-semibold text-ink hover:text-brand-600">{p.name}</Link>
                   <p className="mt-0.5 text-xs text-slate-500">{[l.color && `Color: ${l.color}`, l.size && `Size: ${l.size}`].filter(Boolean).join(" · ")}</p>

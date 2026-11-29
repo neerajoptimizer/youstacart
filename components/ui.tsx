@@ -1,27 +1,7 @@
 import Link from "@/components/Link";
 import { ChevronRight } from "lucide-react";
 
-export function ProductImage({ emoji, hue, size = "md", variant = 0, className = "" }: { emoji: string; hue: number; size?: "sm" | "md" | "lg"; variant?: number; className?: string }) {
-  const fs = size === "lg" ? "clamp(110px, 22vw, 220px)" : size === "sm" ? "34px" : "clamp(54px, 9vw, 84px)";
-  const rot = [0, -12, 10, -4][variant % 4];
-  const sc = [1, 0.85, 1.1, 0.95][variant % 4];
-  const pos = ["30% 20%", "70% 30%", "50% 80%", "20% 70%"][variant % 4];
-  return (
-    <div
-      className={`relative grid aspect-square w-full place-items-center overflow-hidden ${className}`}
-      style={{ background: `radial-gradient(circle at ${pos}, hsl(${hue} 85% 97%), hsl(${hue} 55% 90%))` }}
-    >
-      <div className="absolute inset-x-[18%] bottom-[14%] h-[8%] rounded-[50%] blur-md" style={{ background: `hsl(${hue} 40% 60% / .35)` }} />
-      <span
-        aria-hidden
-        className="relative select-none transition-transform duration-300 group-hover:scale-110"
-        style={{ fontSize: fs, lineHeight: 1, transform: `rotate(${rot}deg) scale(${sc})`, filter: "drop-shadow(0 10px 14px rgba(0,0,0,.18))" }}
-      >
-        {emoji}
-      </span>
-    </div>
-  );
-}
+export { default as ProductImage } from "./ProductImage";
 
 export function Stars({ value, count, small }: { value: number; count?: number; small?: boolean }) {
   // Text stars with a clipped overlay: ~10x lighter than 5 SVG icons per card.

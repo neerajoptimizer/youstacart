@@ -48,7 +48,7 @@ export default function Header() {
         <div className="bg-ink text-white">
           <div className="container-x flex items-center justify-between gap-4 py-2 text-xs md:text-sm">
             <p className="hidden items-center gap-2 md:flex"><Phone size={14} /> {SITE.phone}</p>
-            <p className="flex-1 text-center md:flex-none">🎉 Mega Sale: up to <b className="text-brand-100">70% OFF</b> + Free delivery above ₹499</p>
+            <p className="flex-1 text-center md:flex-none">🎉 Mega Sale: up to <b className="text-brand-100">20% OFF</b> + Free delivery above ₹499</p>
             <div className="hidden items-center gap-4 md:flex">
               <Link href="/track-order" className="flex items-center gap-1 hover:text-brand-100"><Truck size={14} /> Track Order</Link>
               <Link href="/sell" className="flex items-center gap-1 hover:text-brand-100"><Store size={14} /> Sell on YouStaCart</Link>

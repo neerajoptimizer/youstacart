@@ -8,15 +8,6 @@ import { inr, type Brand, type Product, type Vendor } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { ProductImage, Stars } from "./ui";
 
-const NAMES = ["Aarav S.", "Priya M.", "Rohit K.", "Sneha P.", "Vikram R.", "Ananya G.", "Karan J.", "Meera T."];
-const TEXTS = [
-  "Excellent quality, exactly as shown. Delivery was super quick. Highly recommended!",
-  "Value for money. Packaging was good and the seller was responsive.",
-  "Good product overall. Fits well and looks premium.",
-  "Loved it! Ordering another one for my family.",
-  "Decent product for the price. Would buy again from this seller.",
-];
-
 export default function ProductDetail({ p, vendor, brand, leafName, vendorCount }: { p: Product; vendor: Vendor; brand: Brand; leafName: string; vendorCount: number }) {
   const { add, toggleWish, wishlist, notify } = useStore();
   const router = useRouter();
@@ -28,12 +19,7 @@ export default function ProductDetail({ p, vendor, brand, leafName, vendorCount 
   const [pin, setPin] = useState("");
   const [pinMsg, setPinMsg] = useState("");
   const [reviews, setReviews] = useState(() =>
-    Array.from({ length: 5 }, (_, i) => ({
-      name: NAMES[(p.id + i) % NAMES.length],
-      rating: Math.max(3, 5 - ((p.id + i * 3) % 3)),
-      text: TEXTS[(p.id + i) % TEXTS.length],
-      date: `${(p.id * (i + 3)) % 27 + 1} Oct 2026`,
-    })),
+    p.reviewList.map((r) => ({ name: r.name, rating: r.rating, text: r.comment, date: new Date(r.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) })),
   );
   const [rv, setRv] = useState({ name: "", rating: 5, text: "" });
   const out = p.stock === 0;
@@ -49,15 +35,15 @@ export default function ProductDetail({ p, vendor, brand, leafName, vendorCount 
         <div className="lg:sticky lg:top-36 lg:h-fit">
           <div className="card relative overflow-hidden">
             {p.discount > 0 && <span className="absolute left-3 top-3 z-10 rounded-md bg-accent px-2.5 py-1 text-xs font-bold text-white">{p.discount}% OFF</span>}
-            <ProductImage emoji={p.emoji} hue={p.hue} size="lg" variant={img} />
+            <ProductImage key={img} src={p.images[img] ?? p.image} alt={p.name} emoji={p.emoji} hue={p.hue} size="lg" eager />
           </div>
-          <div className="mt-3 grid grid-cols-4 gap-2">
-            {[0, 1, 2, 3].map((v) => (
+          {p.images.length > 1 && <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
+            {p.images.map((_, v) => (
               <button key={v} aria-label={`View image ${v + 1}`} onClick={() => setImg(v)} className={`overflow-hidden rounded-xl border-2 ${img === v ? "border-brand" : "border-transparent"}`}>
-                <ProductImage emoji={p.emoji} hue={p.hue} size="sm" variant={v} />
+                <ProductImage src={p.images[v]} alt={`${p.name} photo ${v + 1}`} emoji={p.emoji} hue={p.hue} size="sm" />
               </button>
             ))}
-          </div>
+          </div>}
         </div>
 
         {/* Info */}

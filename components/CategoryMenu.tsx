@@ -3,7 +3,7 @@
 import Link from "@/components/Link";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { categories } from "@/lib/data";
+import { categories, categoryImage } from "@/lib/data";
 
 /** Vertical category list with a 3-level mega flyout (category → sub → sub-sub). */
 export default function CategoryMenu({ className = "", onNavigate }: { className?: string; onNavigate?: () => void }) {
@@ -19,7 +19,8 @@ export default function CategoryMenu({ className = "", onNavigate }: { className
               onClick={onNavigate}
               className={`flex items-center gap-3 px-4 py-2.5 text-sm transition ${active === i ? "bg-brand-50 text-brand-600" : "text-slate-700 hover:bg-brand-50"}`}
             >
-              <span className="grid h-7 w-7 place-items-center rounded-full text-base" style={{ background: `hsl(${c.hue} 70% 94%)` }}>{c.emoji}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={categoryImage(c.slug)} alt="" className="h-7 w-7 rounded-full object-contain p-0.5" style={{ background: `hsl(${c.hue} 60% 94%)` }} />
               <span className="flex-1 font-medium">{c.name}</span>
               <ChevronRight size={15} className="text-slate-400" />
             </Link>

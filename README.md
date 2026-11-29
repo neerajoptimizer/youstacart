@@ -21,9 +21,15 @@ npm run build && npm start
 
 ## Catalogue (3-level categories)
 
-8 categories → 24 sub categories → 72 sub-sub categories, with **3 products in each** (216 products),
-9 vendors and 17 brands. All data lives in `lib/data.ts` — edit it to change products, prices, vendors or brands.
-Product visuals are illustrated tiles; swap in real photos later when you connect a backend/admin.
+**194 real products** (iPhone, Samsung Galaxy, MacBook, Nike, Puma, Rolex, Dior, Chanel, Gucci…) with real photos,
+descriptions and customer reviews, from the free [DummyJSON](https://dummyjson.com) product database.
+
+- 8 categories → 20 sub categories → 37 sub-sub categories, **at least 3 products in each**.
+- Prices converted to ₹; 9 vendors; brands generated from the products.
+- `lib/catalog.json` holds the product data (regenerate with `node scripts/build-catalog.mjs`);
+  `lib/data.ts` maps products into the category tree — edit the `defs` list to move products between categories.
+- Product photos load from DummyJSON's CDN and banner photos from Unsplash (free licence), so **images use none of
+  the Vercel bandwidth quota**. If a product photo ever fails to load, a category icon is shown instead.
 
 ## Pages
 

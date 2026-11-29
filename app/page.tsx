@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import { Flame, Trophy, Award, Zap, Info, Headphones, HelpCircle, Truck } from "lucide-react";
-import { brands, byTag, categories, inr, products, productUrl, vendors } from "@/lib/data";
+import { brands, byTag, categories, categoryImage, inr, productById, products, productUrl, unsplash, vendors } from "@/lib/data";
 import CategoryMenu from "@/components/CategoryMenu";
 import HeroSlider from "@/components/HeroSlider";
 import Countdown from "@/components/Countdown";
@@ -14,30 +14,41 @@ export default function Home() {
   const flash = byTag("flash").slice(0, 10);
   const featured = byTag("featured").slice(0, 12);
   const clearance = [...byTag("clearance")].sort((a, b) => b.discount - a.discount).slice(0, 10);
-  const featuredDeal = [...products].sort((a, b) => b.mrp - b.price - (a.mrp - a.price)).slice(0, 4);
+  const featuredDeal = [...products].filter((p) => p.cat !== "automotive").sort((a, b) => b.mrp - b.price - (a.mrp - a.price)).slice(0, 4);
   const latest = byTag("new").slice(-8).reverse();
   const newArrivals = byTag("new").slice(0, 4);
   const best = [...products].sort((a, b) => b.sold - a.sold).slice(0, 6);
   const top = [...products].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews).slice(0, 6);
-  const dotd = [...products].filter((p) => p.cat === "womens-fashion").sort((a, b) => b.price - a.price)[0];
+  const dotd = [...products].filter((p) => p.cat !== "automotive" && p.stock > 0).sort((a, b) => b.mrp - b.price - (a.mrp - a.price))[0];
 
   return (
     <div className="space-y-6 pb-4 md:space-y-8">
       {/* HERO */}
       <section className="container-x mt-4 grid gap-4 lg:grid-cols-[256px_1fr] xl:grid-cols-[256px_1fr_260px]">
         <aside className="card hidden lg:block"><CategoryMenu /></aside>
-        <HeroSlider />
+        <HeroSlider
+          slides={[
+            { kicker: "Hot deals on cool gadgets", title: "iPhone 13 Pro, AirPods Max & more", sub: "Genuine Apple, Samsung, Oppo & Vivo with brand warranty", cta: "Shop Electronics", href: "/category/electronics", products: [productById(123).images[0], productById(101).image, productById(106).image], bg: "linear-gradient(120deg,#e9f7ec 0%,#d3efd9 55%,#bfe6c7 100%)" },
+            { kicker: "New season fashion", title: "Style that turns heads", sub: "Dresses, handbags, watches & sneakers from top brands", cta: "Shop Fashion", href: "/category/womens-fashion", photo: unsplash("1483985988355-763728e1935b", 1400) },
+            { kicker: "Home makeover sale", title: "Furniture & décor you'll love", sub: "Sofas, beds, lamps and kitchen essentials", cta: "Shop Home", href: "/category/home-and-kitchen", photo: unsplash("1555041469-a586c61ea9bc", 1400) },
+          ]}
+        />
         <div className="hidden grid-rows-2 gap-4 xl:grid">
-          <Link href="/category/beauty-and-health" className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-rose-200 p-5">
-            <p className="text-xs font-bold uppercase text-rose-700">Beauty Week</p>
-            <p className="mt-1 text-xl font-bold text-ink">Glow up<br />from ₹199</p>
-            <span className="absolute -bottom-2 right-2 text-7xl">💄</span>
-          </Link>
-          <Link href="/category/grocery" className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-lime-100 to-green-200 p-5">
-            <p className="text-xs font-bold uppercase text-green-700">Daily Fresh</p>
-            <p className="mt-1 text-xl font-bold text-ink">Grocery<br />Upto 30% OFF</p>
-            <span className="absolute -bottom-2 right-2 text-7xl">🛒</span>
-          </Link>
+          {[
+            { href: "/category/beauty-and-health", img: "1596462502278-27bfdc403348", k: "Beauty Week", t: "Makeup & perfumes", c: "from Dior, Chanel & Gucci" },
+            { href: "/category/grocery", img: "1542838132-92c53300491e", k: "Daily Fresh", t: "Fresh groceries", c: "farm-fresh, best prices" },
+          ].map((b) => (
+            <Link key={b.href} href={b.href} className="group relative overflow-hidden rounded-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={unsplash(b.img, 520)} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-100">{b.k}</p>
+                <p className="text-lg font-bold leading-tight">{b.t}</p>
+                <p className="text-sm text-white/80">{b.c}</p>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -48,7 +59,8 @@ export default function Home() {
           <div className="no-scrollbar flex gap-4 overflow-x-auto md:grid md:grid-cols-8">
             {categories.map((c) => (
               <Link key={c.slug} href={`/category/${c.slug}`} className="group flex w-20 shrink-0 flex-col items-center gap-2 text-center md:w-auto">
-                <span className="grid h-16 w-16 place-items-center rounded-full text-3xl ring-2 ring-transparent transition group-hover:ring-brand md:h-20 md:w-20 md:text-4xl" style={{ background: `hsl(${c.hue} 70% 93%)` }}>{c.emoji}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={categoryImage(c.slug)} alt="" loading="lazy" className="h-16 w-16 rounded-full object-contain p-2.5 ring-2 ring-transparent transition group-hover:ring-brand md:h-20 md:w-20" style={{ background: `hsl(${c.hue} 60% 94%)` }} />
                 <span className="text-xs font-medium text-slate-700 group-hover:text-brand-600 md:text-sm">{c.name}</span>
               </Link>
             ))}
@@ -99,16 +111,14 @@ export default function Home() {
 
       {/* BIG BANNER */}
       <section className="container-x">
-        <Link href="/category/electronics/audio" className="relative grid overflow-hidden rounded-2xl bg-gradient-to-r from-ink to-[#14636f] p-8 text-white md:grid-cols-2 md:p-14">
-          <div className="absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/5" />
-          <div className="relative">
-            <p className="text-3xl font-bold leading-tight md:text-5xl">Dive Into A World Of<br /><span className="text-brand">Crystal Clear Sound</span></p>
-            <p className="mt-3 text-white/70">Headphones, earbuds & speakers — up to 50% off.</p>
-            <span className="btn btn-primary mt-6">BUY NOW</span>
-          </div>
-          <div className="relative hidden place-items-center md:grid">
-            <div className="absolute h-72 w-72 rounded-full bg-brand/25" />
-            <span className="relative text-[180px] drop-shadow-2xl">🎧</span>
+        <Link href="/category/electronics/laptops-and-audio/headphones-and-speakers" className="group relative block overflow-hidden rounded-2xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={unsplash("1505740420928-5e560c06d30e", 1600)} alt="Headphones" loading="lazy" className="h-64 w-full object-cover object-[70%_50%] transition duration-700 group-hover:scale-105 md:h-96" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent md:via-ink/60" />
+          <div className="absolute inset-y-0 left-0 flex max-w-2xl flex-col justify-center p-6 text-white md:p-14">
+            <p className="text-2xl font-bold leading-tight md:text-4xl lg:text-5xl">Dive Into A World Of<br /><span className="text-brand">Crystal Clear Sound</span></p>
+            <p className="mt-3 text-sm text-white/80 md:text-base">AirPods Max, Beats, Echo &amp; HomePod — genuine, with brand warranty.</p>
+            <span className="btn btn-primary mt-5 w-fit">BUY NOW</span>
           </div>
         </Link>
       </section>
@@ -131,7 +141,7 @@ export default function Home() {
           <div className="p-4">
             <Link href={productUrl(dotd)} className="group relative block overflow-hidden rounded-xl">
               <span className="absolute left-2 top-2 z-10 rounded bg-ink px-2 py-0.5 text-xs font-bold text-white">-{dotd.discount}%</span>
-              <ProductImage emoji={dotd.emoji} hue={dotd.hue} />
+              <ProductImage src={dotd.image} alt={dotd.name} emoji={dotd.emoji} hue={dotd.hue} />
             </Link>
             <p className="mt-3 text-center font-semibold text-ink">{dotd.name}</p>
             <p className="mt-1 text-center"><span className="text-2xl font-bold text-ink">{inr(dotd.price)}</span> <span className="text-sm text-slate-400 line-through">{inr(dotd.mrp)}</span></p>
@@ -169,14 +179,20 @@ export default function Home() {
 
       {/* TWO BANNERS */}
       <section className="container-x grid gap-4 md:grid-cols-2">
-        <Link href="/category/electronics/audio/earbuds" className="relative flex min-h-44 items-center overflow-hidden rounded-2xl bg-[#ead9cc] p-8">
-          <div className="relative z-10"><p className="text-2xl font-bold text-[#6b4a2f]">Elevate Your<br />Audio Experience</p><span className="btn mt-4 bg-[#9b6b43] text-sm text-white">Explore Now</span></div>
-          <span className="absolute -right-2 bottom-0 text-[120px]">🎵</span>
-        </Link>
-        <Link href="/category/kids-and-toys" className="relative flex min-h-44 items-center overflow-hidden rounded-2xl bg-sky-200 p-8">
-          <div className="relative z-10"><p className="text-2xl font-bold text-sky-900">Cozy Comfort for<br />Little Ones!</p><span className="btn mt-4 bg-white text-sm text-sky-800">Shop Baby Essentials</span></div>
-          <span className="absolute -right-2 bottom-0 text-[120px]">🧸</span>
-        </Link>
+        {[
+          { href: "/category/electronics/laptops-and-audio/headphones-and-speakers", img: "1484704849700-f032a568e944", t: "Elevate Your\nAudio Experience", cta: "Explore Now" },
+          { href: "/category/mens-fashion/footwear/sneakers-and-sports-shoes", img: "1600185365483-26d7a4cc7519", t: "Step Into Style\nNike, Puma & more", cta: "Shop Sneakers" },
+        ].map((b) => (
+          <Link key={b.href} href={b.href} className="group relative block min-h-48 overflow-hidden rounded-2xl md:min-h-56">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={unsplash(b.img, 900)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />
+            <div className="relative p-7 text-white md:p-9">
+              <p className="whitespace-pre-line text-2xl font-bold leading-tight">{b.t}</p>
+              <span className="btn mt-4 bg-white text-sm text-ink">{b.cta}</span>
+            </div>
+          </Link>
+        ))}
       </section>
 
       {/* BRANDS */}
@@ -185,8 +201,9 @@ export default function Home() {
         <div className="no-scrollbar flex gap-4 overflow-x-auto pb-1">
           {brands.map((b) => (
             <Link key={b.slug} href={`/brand/${b.slug}`} className="group flex w-24 shrink-0 flex-col items-center gap-1.5">
-              <span className="grid h-20 w-20 place-items-center rounded-full border border-slate-200 bg-white text-3xl shadow-sm transition group-hover:border-brand">{b.emoji}</span>
-              <span className="text-xs font-bold uppercase tracking-wide text-ink">{b.name}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={b.logo} alt="" loading="lazy" className="h-20 w-20 rounded-full border border-slate-200 bg-white object-contain p-2.5 shadow-sm transition group-hover:border-brand" />
+              <span className="line-clamp-2 text-center text-xs font-bold uppercase tracking-wide text-ink">{b.name}</span>
             </Link>
           ))}
         </div>

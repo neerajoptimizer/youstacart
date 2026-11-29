@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { categories } from "@/lib/data";
+import { categories, unsplash } from "@/lib/data";
 import SimpleForm from "@/components/SimpleForm";
 
 export const metadata: Metadata = { title: "Become a Seller", description: "Sell on YouStaCart and reach customers across India." };
@@ -8,7 +8,9 @@ export default function SellPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-white">
-        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-brand/25" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={unsplash("1472851294608-062f824d29cc", 1600)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
         <div className="container-x relative grid items-center gap-8 py-12 md:grid-cols-2 md:py-16">
           <div>
             <p className="mb-2 inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold">0% commission for 3 months</p>

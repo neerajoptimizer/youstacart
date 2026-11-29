@@ -18,7 +18,7 @@ export default function ProductCard({ slug, variant = "grid" }: { slug: string; 
       <Link href={productUrl(p)} className="group card flex items-center gap-3 p-2.5 transition hover:shadow-md">
         <div className="relative w-20 shrink-0 overflow-hidden rounded-lg">
           {p.discount > 0 && <span className="absolute left-1 top-1 z-10 rounded bg-ink px-1.5 py-0.5 text-[10px] font-bold text-white">-{p.discount}%</span>}
-          <ProductImage emoji={p.emoji} hue={p.hue} size="sm" />
+          <ProductImage src={p.image} alt={p.name} emoji={p.emoji} hue={p.hue} size="sm" />
         </div>
         <div className="min-w-0">
           <p className="line-clamp-2 text-sm font-medium text-slate-800 group-hover:text-brand-600">{p.name}</p>
@@ -32,7 +32,7 @@ export default function ProductCard({ slug, variant = "grid" }: { slug: string; 
   return (
     <div className="group card relative flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
       <Link href={productUrl(p)} className="relative block">
-        <ProductImage emoji={p.emoji} hue={p.hue} />
+        <ProductImage src={p.image} alt={p.name} emoji={p.emoji} hue={p.hue} />
         {p.discount > 0 && (
           <span className="absolute left-2 top-2 rounded-md bg-ink px-2 py-0.5 text-[11px] font-bold text-white">-{p.discount}%</span>
         )}

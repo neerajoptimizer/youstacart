@@ -20,7 +20,8 @@ export default async function BrandPage({ params }: P) {
     <div className="container-x pb-6">
       <Breadcrumbs items={[{ label: "Brands", href: "/brands" }, { label: b.name }]} />
       <div className="card mb-5 flex items-center gap-5 p-6">
-        <span className="grid h-20 w-20 place-items-center rounded-full bg-brand-50 text-4xl">{b.emoji}</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={b.logo} alt="" className="h-20 w-20 rounded-full bg-brand-50 object-contain p-2" />
         <div><h1 className="text-2xl font-bold text-ink">{b.name}</h1><p className="text-sm text-slate-500">{items.length} genuine products · Official brand partner</p></div>
       </div>
       <ProductListing slugs={items.map((p) => p.slug)} />

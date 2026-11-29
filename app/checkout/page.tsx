@@ -107,7 +107,8 @@ export default function CheckoutPage() {
                 const p = getProduct(l.slug);
                 return p ? (
                   <li key={i} className="flex items-center gap-3 py-2.5">
-                    <span className="text-2xl">{p.emoji}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.image} alt="" loading="lazy" className="h-12 w-12 rounded-lg bg-slate-50 object-contain p-1" />
                     <span className="flex-1">{p.name} <span className="text-slate-400">× {l.qty}</span></span>
                     <b>{inr(p.price * l.qty)}</b>
                   </li>

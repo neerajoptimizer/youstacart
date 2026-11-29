@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { allCategoryPaths, categories, resolveCategoryPath } from "@/lib/data";
+import { allCategoryPaths, categories, resolveCategoryPath, subImage, unsplash } from "@/lib/data";
 import ProductListing from "@/components/ProductListing";
 import { Breadcrumbs } from "@/components/ui";
 
@@ -34,9 +34,9 @@ export default async function CategoryPage({ params }: P) {
 
   // Children to show as tiles: subs for level 1, leaves for level 2
   const tiles = !sub
-    ? cat.children.map((x) => ({ name: x.name, emoji: x.children[0].emoji, href: `/category/${cat.slug}/${x.slug}`, n: products.filter((p) => p.sub === x.slug).length }))
+    ? cat.children.map((x) => ({ name: x.name, img: subImage(cat.slug, x.slug), href: `/category/${cat.slug}/${x.slug}`, n: products.filter((p) => p.sub === x.slug).length }))
     : !leaf
-      ? sub.children.map((x) => ({ name: x.name, emoji: x.emoji, href: `/category/${cat.slug}/${sub.slug}/${x.slug}`, n: products.filter((p) => p.leaf === x.slug).length }))
+      ? sub.children.map((x) => ({ name: x.name, img: subImage(cat.slug, sub.slug, x.slug), href: `/category/${cat.slug}/${sub.slug}/${x.slug}`, n: products.filter((p) => p.leaf === x.slug).length }))
       : [];
 
   const tree = (
@@ -71,18 +71,23 @@ export default async function CategoryPage({ params }: P) {
   return (
     <div className="container-x pb-6">
       <Breadcrumbs items={crumbs} />
-      <div className="relative mb-5 overflow-hidden rounded-2xl p-6 md:p-10" style={{ background: `linear-gradient(110deg, hsl(${cat.hue} 70% 94%), hsl(${cat.hue} 60% 86%))` }}>
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{leaf ? "Sub Sub Category" : sub ? "Sub Category" : "Category"}</p>
-        <h1 className="mt-1 text-2xl font-bold text-ink md:text-4xl">{title}</h1>
-        <p className="mt-2 max-w-xl text-sm text-slate-600 md:text-base">Explore {products.length} handpicked products in {title} from verified YouStaCart sellers — best prices, fast delivery, easy returns.</p>
-        <span className="absolute -bottom-4 right-4 hidden text-[90px] opacity-90 sm:block md:right-12 md:text-[150px]">{leaf?.emoji ?? cat.emoji}</span>
+      <div className="relative mb-5 overflow-hidden rounded-2xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={unsplash(cat.banner, 1600)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/20" />
+        <div className="relative p-6 text-white md:p-12">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-100">{leaf ? "Sub Sub Category" : sub ? "Sub Category" : "Category"}</p>
+          <h1 className="mt-1 text-2xl font-bold md:text-4xl">{title}</h1>
+          <p className="mt-2 max-w-xl text-sm text-white/80 md:text-base">Explore {products.length} genuine products in {title} from verified YouStaCart sellers — best prices, fast delivery, easy returns.</p>
+        </div>
       </div>
 
       {tiles.length > 0 && (
         <div className="mb-5 grid grid-cols-3 gap-3 md:grid-cols-6">
           {tiles.map((t) => (
             <Link key={t.href} href={t.href} className="card group flex flex-col items-center p-3 text-center transition hover:border-brand hover:shadow-md">
-              <span className="grid h-14 w-14 place-items-center rounded-full text-3xl transition group-hover:scale-110" style={{ background: `hsl(${cat.hue} 70% 94%)` }}>{t.emoji}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={t.img} alt="" loading="lazy" className="h-16 w-16 rounded-full object-contain p-2 transition group-hover:scale-110" style={{ background: `hsl(${cat.hue} 60% 95%)` }} />
               <span className="mt-2 text-xs font-semibold text-ink md:text-sm">{t.name}</span>
               <span className="text-[11px] text-slate-400">{t.n} items</span>
             </Link>

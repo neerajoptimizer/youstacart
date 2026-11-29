@@ -9,6 +9,7 @@ so the goal is to make sure junk traffic never eats the quota.
 | Fast Data Transfer – 100 GB | Homepage ≈ 44 KB compressed, product page ≈ 16 KB; logo 7.6 KB and cached 30 days |
 | Function Invocations – 1,000,000 / Active CPU – 4 h | **Zero**: every page is pre-rendered static HTML (search runs in the browser) |
 | Image Transformations – 5,000 | **Zero**: `images.unoptimized` (no Image Optimization used) |
+| Image bandwidth | **Zero**: product photos come from DummyJSON's CDN, banners from Unsplash's CDN |
 
 Requests that the **Firewall denies or challenges do NOT count** toward CDN Requests or Fast Data Transfer
 (Vercel docs: *"WAF deny, challenge, or rate-limit mitigated traffic does not incur CDN Requests or Fast Data Transfer"*).
