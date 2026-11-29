@@ -2,9 +2,10 @@
 
 import Link from "@/components/Link";
 import { Eye, Heart, ShoppingCart } from "lucide-react";
-import { getProduct, inr, productUrl } from "@/lib/data";
+import { getProduct, inr, isAssured, productUrl } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { ProductImage, Stars } from "./ui";
+import { AssuredBadge } from "./TrustBadges";
 
 export default function ProductCard({ slug, variant = "grid" }: { slug: string; variant?: "grid" | "row" | "save" }) {
   const { add, toggleWish, wishlist } = useStore();
@@ -36,6 +37,7 @@ export default function ProductCard({ slug, variant = "grid" }: { slug: string; 
         {p.discount > 0 && (
           <span className="absolute left-2 top-2 rounded-md bg-ink px-2 py-0.5 text-[11px] font-bold text-white">-{p.discount}%</span>
         )}
+        {!out && isAssured(p) && <AssuredBadge className="absolute bottom-2 left-2 shadow" />}
         {out && <span className="absolute inset-x-0 bottom-0 bg-slate-800/80 py-1 text-center text-xs font-semibold text-white">Out of Stock</span>}
         <span className="absolute inset-0 hidden place-items-center bg-ink/10 md:group-hover:grid">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow"><Eye size={18} /></span>

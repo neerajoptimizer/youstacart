@@ -8,6 +8,8 @@ import Rail from "@/components/Rail";
 import ProductCard from "@/components/ProductCard";
 import VendorCard from "@/components/VendorCard";
 import { Features } from "@/components/Footer";
+import { TrustBar } from "@/components/TrustBadges";
+import { Quote } from "lucide-react";
 import { ProductImage, SectionHead } from "@/components/ui";
 
 export default function Home() {
@@ -20,6 +22,12 @@ export default function Home() {
   const best = [...products].sort((a, b) => b.sold - a.sold).slice(0, 6);
   const top = [...products].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews).slice(0, 6);
   const dotd = [...products].filter((p) => p.cat !== "automotive" && p.stock > 0).sort((a, b) => b.mrp - b.price - (a.mrp - a.price))[0];
+
+  // one 5★ review from each of six different categories
+  const testimonials = categories.slice(0, 7).flatMap((c) => {
+    const p = products.find((x) => x.cat === c.slug && x.reviewList.some((r) => r.rating === 5 && r.comment.length > 18));
+    return p ? [{ p, r: p.reviewList.find((r) => r.rating === 5 && r.comment.length > 18)! }] : [];
+  }).slice(0, 6);
 
   return (
     <div className="space-y-6 pb-4 md:space-y-8">
@@ -51,6 +59,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <section className="container-x"><TrustBar /></section>
 
       {/* CATEGORY CIRCLES */}
       <section className="container-x">
@@ -223,6 +233,33 @@ export default function Home() {
           </div>
         </section>
       ))}
+
+      {/* TESTIMONIALS */}
+      <section className="container-x">
+        <div className="card p-4 md:p-6">
+          <SectionHead title="What Our Customers Say" sub="Real reviews from verified buyers" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map(({ p, r }) => (
+              <figure key={p.id} className="relative flex flex-col rounded-2xl border border-slate-100 bg-slate-50/60 p-5">
+                <Quote className="absolute right-4 top-4 text-brand/25" size={34} />
+                <span className="text-amber-400">{"★".repeat(r.rating)}</span>
+                <blockquote className="mt-2 flex-1 text-sm text-slate-700">“{r.comment}”</blockquote>
+                <figcaption className="mt-4 flex items-center gap-3 border-t pt-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-bold text-white">{r.name[0]}</span>
+                  <span className="min-w-0 flex-1 leading-tight">
+                    <span className="block text-sm font-semibold text-ink">{r.name}</span>
+                    <span className="block truncate text-xs text-brand-600">✓ Verified buyer · {p.name}</span>
+                  </span>
+                  <Link href={productUrl(p)} className="shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.image} alt={p.name} loading="lazy" className="h-12 w-12 rounded-lg bg-white object-contain p-1" />
+                  </Link>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <Features />
 

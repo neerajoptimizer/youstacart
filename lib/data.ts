@@ -323,6 +323,8 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const productById = (id: number) => products.find((p) => p.id === id)!;
 export const getVendor = (slug: string) => vendors.find((v) => v.slug === slug);
 export const getBrand = (slug: string) => brands.find((b) => b.slug === slug);
+/** "YouStaCart Assured": sold by a verified seller and rated 4★ or higher. */
+export const isAssured = (p: Product) => p.rating >= 4 && !!getVendor(p.vendor)?.verified;
 export const byTag = (t: Product["tags"][number]) => products.filter((p) => p.tags.includes(t));
 export const categoryImage = (slug: string) => products.find((p) => p.cat === slug)!.image;
 export const subImage = (catSlug: string, subSlug: string, leafSlug?: string) =>

@@ -7,6 +7,8 @@ import { BadgeCheck, Heart, MapPin, Minus, Plus, RotateCcw, Share2, ShieldCheck,
 import { inr, type Brand, type Product, type Vendor } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { ProductImage, Stars } from "./ui";
+import { AssuredBadge, ProductTrust } from "./TrustBadges";
+import { isAssured } from "@/lib/data";
 
 export default function ProductDetail({ p, vendor, brand, leafName, vendorCount }: { p: Product; vendor: Vendor; brand: Brand; leafName: string; vendorCount: number }) {
   const { add, toggleWish, wishlist, notify } = useStore();
@@ -55,6 +57,7 @@ export default function ProductDetail({ p, vendor, brand, leafName, vendorCount 
             <span className="text-slate-500">{p.reviews} Ratings & Reviews</span>
             <span className="text-slate-300">|</span>
             <span className="text-slate-500">{p.sold.toLocaleString("en-IN")} sold</span>
+            {isAssured(p) && <AssuredBadge />}
           </div>
 
           <div className="mt-4 rounded-xl bg-brand-50 p-4">
@@ -109,6 +112,7 @@ export default function ProductDetail({ p, vendor, brand, leafName, vendorCount 
             <button disabled={out} onClick={() => add(p, qty, { color, size })} className="btn btn-outline py-3"><ShoppingCart size={18} /> Add to Cart</button>
             <button disabled={out} onClick={() => { add(p, qty, { color, size }); router.push("/checkout"); }} className="btn btn-accent py-3"><Zap size={18} /> Buy Now</button>
           </div>
+          <ProductTrust />
           <div className="mt-3 flex gap-4 text-sm">
             <button onClick={() => toggleWish(p.slug)} className="flex items-center gap-1.5 text-slate-600 hover:text-red-500"><Heart size={16} className={wished ? "fill-red-500 text-red-500" : ""} /> {wished ? "Wishlisted" : "Add to Wishlist"}</button>
             <button

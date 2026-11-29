@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Mail, MapPin, Phone, Truck, ShieldCheck, RotateCcw, BadgeCheck } from "lucide-react";
 import { categories, SITE } from "@/lib/data";
 import Newsletter from "./Newsletter";
+import { FooterTrust, PaymentBadges } from "./TrustBadges";
 
 export function Features() {
   const items = [
@@ -100,14 +101,11 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <FooterTrust />
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-xs md:flex-row">
           <p>© {new Date().getFullYear()} YouStaCart. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-2">
-            {["UPI", "VISA", "Mastercard", "RuPay", "NetBanking", "COD"].map((m) => (
-              <span key={m} className="rounded bg-white px-2 py-1 font-bold text-ink">{m}</span>
-            ))}
-          </div>
+          <PaymentBadges />
         </div>
       </div>
     </footer>

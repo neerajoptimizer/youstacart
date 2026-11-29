@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Minus, Plus, Trash2, Heart } from "lucide-react";
 import { getProduct, inr, productUrl } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { CheckoutTrust } from "@/components/TrustBadges";
 import OrderSummary from "@/components/OrderSummary";
 import { Breadcrumbs, ProductImage } from "@/components/ui";
 
@@ -67,6 +68,7 @@ export default function CartPage() {
           </div>
           <p className="mt-1.5 text-xs text-slate-500">Use <b>YOUSTA10</b> for 10% off (max ₹500)</p>
           <Link href={`/checkout${coupon ? `?c=${coupon}` : ""}`} className="btn btn-accent mt-4 w-full py-3">Proceed to Checkout</Link>
+          <CheckoutTrust />
         </OrderSummary>
       </div>
     </div>

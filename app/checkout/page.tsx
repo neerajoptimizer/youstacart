@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { CreditCard, Lock, Smartphone, Truck, Wallet } from "lucide-react";
 import { getProduct, inr } from "@/lib/data";
 import { useStore } from "@/lib/store";
+import { CheckoutTrust } from "@/components/TrustBadges";
 import OrderSummary, { totals } from "@/components/OrderSummary";
 import { Breadcrumbs } from "@/components/ui";
 
@@ -121,6 +122,7 @@ export default function CheckoutPage() {
           {err && <p className="mt-3 rounded-lg bg-red-50 p-2 text-sm text-red-600">{err}</p>}
           <button disabled={busy} className="btn btn-accent mt-4 w-full py-3">{busy ? "Placing order…" : "Place Order"}</button>
           <p className="mt-2 text-center text-xs text-slate-500">By placing the order you agree to our <Link href="/terms" className="underline">Terms</Link>.</p>
+          <CheckoutTrust />
         </OrderSummary>
       </form>
     </div>
